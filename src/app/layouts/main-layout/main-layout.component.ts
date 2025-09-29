@@ -23,7 +23,6 @@ export class MainLayoutComponent implements OnInit {
     if (this.authService.isLoggedIn()) {
       this.authService
         .getUser()
-        .pipe(takeUntilDestroyed())
         .subscribe({
           next: (response: any) => {
             this.user = response.data;
