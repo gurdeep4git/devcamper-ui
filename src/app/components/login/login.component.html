@@ -1,0 +1,38 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Login</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input
+          class="form-control"
+          type="email"
+          [formControlName]="EMAIL_CONTROL"
+        />
+        @if(loginForm.get(EMAIL_CONTROL)?.invalid && loginForm.get(EMAIL_CONTROL)?.touched){
+          <small>This is a required field</small>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input
+          class="form-control"
+          type="password"
+          [formControlName]="PASSWORD_CONTROL"
+        />
+        @if(loginForm.get(PASSWORD_CONTROL)?.invalid && loginForm.get(PASSWORD_CONTROL)?.touched){
+          <small>This is a required field</small>
+        }
+      </div>
+
+      <div>
+        <button class="btn btn-primary" type="submit">Login</button>
+      </div>
+
+      @if(error){
+        <small>{{ error }}</small>
+      }
+    </form>
+  </div>
+</div>
