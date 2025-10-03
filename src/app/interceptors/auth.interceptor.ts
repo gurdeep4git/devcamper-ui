@@ -1,8 +1,11 @@
 import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { TokenService } from '../services/token.service';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  // GET TOKEN FROM LS
-  const token = localStorage.getItem('JWT_TOKEN');
+  const tokenService = inject(TokenService)
+
+  const token = tokenService.getToken();
   
   if (token) {
     const clonedReq = req.clone({
@@ -12,6 +15,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     });
     return next(clonedReq);
   }
-  
+
   return next(req);
 };

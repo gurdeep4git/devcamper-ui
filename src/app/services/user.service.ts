@@ -2,21 +2,19 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserService {
-
   private currentUser = new BehaviorSubject(null);
   currentUser$ = this.currentUser.asObservable();
 
-  constructor() { }
+  constructor() {}
 
-  setCurrentUser(user:any): void{
+  setCurrentUser(user: any): void {
     this.currentUser.next(user);
   }
 
-  getCurrentUser(): any{
+  getCurrentUser(): any {
     return this.currentUser.value;
   }
-
 }

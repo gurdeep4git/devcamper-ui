@@ -1,1 +1,83 @@
-<p>bootcamp works!</p>
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Bootcamps</h3>
+    @if(user?.role !== 'user'){
+    <button class="btn btn-secondary" (click)="addBootcamp()">
+      + Add bootcamp
+    </button>
+    }
+  </div>
+  <p-table
+    [columns]="cols"
+    [value]="bootcamps"
+    styleClass="p-datatable-gridlines p-datatable-striped"
+  >
+    <ng-template pTemplate="header" let-columns>
+      <tr>
+        <th *ngFor="let col of columns">
+          {{ col?.header }}
+        </th>
+        @if(user?.role !== 'user'){
+        <th>Actions</th>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-rowData let-columns="columns">
+      <tr>
+        @for (col of columns; track col) {
+        <td>
+          @if (col.field === 'averageCost') { $ {{ rowData[col?.field] }}
+          } @else if (col.field === 'courses') {
+          {{ getCourseTitles(rowData[col.field]) }}
+          } @else if (col.field === 'jobGuarantee') {
+          {{ rowData[col.field] ? "Yes" : "No" }}
+          } @else {
+          {{ rowData[col?.field] }}
+          }
+        </td>
+        } @if(user?.role !== 'user'){
+        <td>
+          <div class="btn-group" role="group">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="onEdit(rowData)"
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="onDelete($event, rowData)"
+            >
+              Delete
+            </button>
+          </div>
+        </td>
+        }
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-sidebar
+  [(visible)]="sidebarVisible"
+  position="right"
+  dismissible="false"
+  (onHide)="onPanelHide()"
+>
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center">
+      <strong>Add New Bootcamp</strong>
+    </div>
+  </ng-template>
+  <app-add-edit-bootcamp
+    #bootcampForm
+    [user]="user"
+    [selectedBootcamp]="selectedBootcamp"
+    (onSaveSuccess)="onSaveSuccessHandler()"
+  />
+</p-sidebar>
+
+<p-toast />
+<p-confirmDialog />

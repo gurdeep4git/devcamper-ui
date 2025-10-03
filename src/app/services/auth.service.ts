@@ -14,7 +14,6 @@ export class AuthService {
   
   private http =  inject(HttpClient);
   private tokenService = inject(TokenService);
-  private userService = inject(UserService);
 
   constructor() {}
 
